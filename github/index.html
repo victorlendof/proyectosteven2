@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte Maria Arias — Consulta para Padres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(29, 78, 216, 0.08), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(13, 148, 136, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+    }
+
+    .app-shell {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .card-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .field input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .alert {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .alert.error {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .boletin-box {
+      display: none;
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .boletin-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .promedio-pill {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .nota-maestro {
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0 20px;
+    }
+
+    .nota-maestro strong {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+
+    .nota-maestro p {
+      margin: 0;
+      line-height: 1.5;
+      color: #134e4a;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 460px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: #334155;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      #formConsulta, #errorConsulta, .no-print {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="card">
+      <div class="card-header">
+        <h1>Reporte Maria Arias — Consulta para Padres</h1>
+        <p>Escribe el <strong>grado o curso</strong> y el <strong>nombre del estudiante</strong> para consultar el boletín y las notas del maestro.</p>
+      </div>
+
+      <form id="formConsulta">
+        <div class="grid-2">
+          <div class="field">
+            <label for="consultaGrado">Grado / Curso</label>
+            <input type="text" id="consultaGrado" placeholder="Ej: 5to grado" required>
+          </div>
+          <div class="field">
+            <label for="consultaNombre">Nombre del estudiante</label>
+            <input type="text" id="consultaNombre" placeholder="Ej: Maria Arias" required>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Ver Boletín</button>
+          <button type="button" class="btn btn-ghost" id="btnCargarJson">Cargar JSON del Maestro</button>
+          <input type="file" id="archivoJson" accept=".json,application/json" style="display: none;">
+        </div>
+      </form>
+
+      <div id="errorConsulta" class="alert"></div>
+
+      <section id="resultadoBoletin" class="boletin-box" aria-live="polite">
+        <div class="boletin-top">
+          <div>
+            <h2 id="bolNombre" style="margin: 0 0 4px; font-size: 20px;"></h2>
+            <span id="bolGrado" style="color: var(--muted); font-size: 14px;"></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="promedio-pill">Promedio: <span id="bolPromedio"></span></span>
+            <button type="button" class="btn btn-ghost no-print" id="btnImprimir">Imprimir</button>
+          </div>
+        </div>
+
+        <div class="nota-maestro">
+          <strong>Nota del maestro para los padres</strong>
+          <p id="bolNotaMaestro"></p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Asignatura</th>
+                <th>Calificación</th>
+                <th>Observación</th>
+              </tr>
+            </thead>
+            <tbody id="bolFilas"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const CLAVE_PADRES = "padres_boletines_v1";
+
+    const datosPorDefecto = [
+      {
+        nombre: "Maria Arias",
+        grado: "5to grado",
+        notaMaestro: "Excelente desempeño y puntualidad. Seguir apoyando la lectura diaria en casa.",
+        materias: [
+          { asignatura: "Lengua Española", calificacion: 94, observacion: "Excelente" },
+          { asignatura: "Matemática", calificacion: 91, observacion: "Excelente" },
+          { asignatura: "Ciencias", calificacion: 95, observacion: "Excelente" },
+          { asignatura: "Ciencias Sociales", calificacion: 93, observacion: "Excelente" }
+        ]
+      }
+    ];
+
+    function normalizar(texto) {
+      return String(texto || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function obtenerAlumnos() {
+      const raw = localStorage.getItem(CLAVE_PADRES);
+      if (!raw) {
+        localStorage.setItem(CLAVE_PADRES, JSON.stringify(datosPorDefecto));
+        return [...datosPorDefecto];
+      }
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return [...datosPorDefecto];
+      }
+    }
+
+    function calcularPromedio(materias) {
+      if (!materias || !materias.length) return "0.0";
+      const suma = materias.reduce((acc, m) => acc + Number(m.calificacion || 0), 0);
+      return (suma / materias.length).toFixed(1);
+    }
+
+    function observacionNota(nota) {
+      const n = Number(nota);
+      if (n >= 90) return "Excelente";
+      if (n >= 80) return "Muy bueno";
+      if (n >= 70) return "Aprobado";
+      return "Requiere apoyo";
+    }
+
+    const formConsulta = document.getElementById("formConsulta");
+    const errorConsulta = document.getElementById("errorConsulta");
+    const resultadoBoletin = document.getElementById("resultadoBoletin");
+
+    formConsulta.addEventListener("submit", (e) => {
+      e.preventDefault();
+      errorConsulta.className = "alert";
+      errorConsulta.textContent = "";
+      resultadoBoletin.style.display = "none";
+
+      const gradoBuscado = normalizar(document.getElementById("consultaGrado").value);
+      const nombreBuscado = normalizar(document.getElementById("consultaNombre").value);
+
+      const alumno = obtenerAlumnos().find(
+        (est) =>
+          normalizar(est.grado) === gradoBuscado &&
+          normalizar(est.nombre) === nombreBuscado
+      );
+
+      if (!alumno)
